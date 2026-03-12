@@ -1,32 +1,25 @@
-function binarySearchLastIndex(arr, target) {
-    let left = 0;
-    let right = arr.length - 1;
-    let result = -1;
-    
-    while (left <= right) {
-        const mid = Math.floor((left + right) / 2);
-        
-        if (arr[mid] === target) {
-            // Нашли целевой элемент, запоминаем индекс
-            result = mid;
-            // Продолжаем поиск в правой половине, чтобы найти последнее вхождение
-            left = mid + 1;
-        }
-        else if (arr[mid] > target) {
-            right = mid - 1;
-        }
-        else {
-            left = mid + 1;
+function quickSortAscending(arr) {
+    if (arr.length <= 1) {
+        return arr;
+    }
+
+    const pivot = arr[0];
+    const left = [];
+    const right = [];
+
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] < pivot) {
+            left.push(arr[i]);
+        } else {
+            right.push(arr[i]);
         }
     }
-    
-    return result;
+
+    return [...quickSortAscending(left), pivot, ...quickSortAscending(right)];
 }
 
-const arr = [1, 2, 4, 4, 4, 5, 6];
-const target = 4;
-const lastIndex = binarySearchLastIndex(arr, target);
+const array = [3, 6, 8, 10, 1, 2, 1, 4, 5, 9, 7];
+console.log("Исходный массив:", array);
 
-console.log('Массив:', arr);
-console.log('Искомый элемент:', target);
-console.log('Последний индекс элемента:', lastIndex);
+const sortedArray = quickSortAscending(array);
+console.log("Отсортированный массив по возрастанию:", sortedArray);

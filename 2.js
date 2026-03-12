@@ -1,39 +1,25 @@
-function quickSort(arr) {
-    if (arr.length <= 1) {
-        return arr;
-    }
+function binarySearchPosition(arr, target) {
+    let left = 0;
+    let right = arr.length; // Обратите внимание: используем arr.length, а не arr.length - 1
     
-    const pivot = arr[arr.length - 1];
-    const left = [];
-    const right = [];
-    
-    for (let i = 0; i < arr.length - 1; i++) {
-        if (arr[i] < pivot) {
-            left.push(arr[i]);
+    while (left < right) {
+        const mid = Math.floor((left + right) / 2);
+        
+        if (arr[mid] < target) {
+            left = mid + 1;
         } else {
-            right.push(arr[i]);
+            right = mid;
         }
     }
     
-    return [...quickSort(left), pivot, ...quickSort(right)];
+    return left;
 }
 
-function findMedian(sortedArr) {
-    const mid = Math.floor(sortedArr.length / 2);
-    
-    if (sortedArr.length % 2 === 0) {
-        // Для четного количества элементов - среднее арифметическое двух центральных
-        return (sortedArr[mid - 1] + sortedArr[mid]) / 2;
-    } else {
-        // Для нечетного количества элементов - центральный элемент
-        return sortedArr[mid];
-    }
-}
+// Примеры использования:
+const sortedArray = [1, 3, 5, 7, 9, 11, 13];
 
-const arr = [10, -1, 2, 5, 0, 6, 4, -5];
-const sortedArr = quickSort(arr);
-const median = findMedian(sortedArr);
-
-console.log('Исходный массив:', arr);
-console.log('Отсортированный массив:', sortedArr);
-console.log('Медиана:', median);
+console.log(binarySearchPosition(sortedArray, 4));  // 2 (между 3 и 5)
+console.log(binarySearchPosition(sortedArray, 5));  // 2 (на место элемента 5)
+console.log(binarySearchPosition(sortedArray, 0));  // 0 (в начало)
+console.log(binarySearchPosition(sortedArray, 14)); // 7 (в конец)
+console.log(binarySearchPosition(sortedArray, 8));  // 4 (между 7 и 9)

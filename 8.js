@@ -1,40 +1,39 @@
-function binarySearch(arr, target) {
-    let left = 0;
-    let right = arr.length - 1;
-    
-    while (left <= right) {
-        // Находим средний индекс
-        const mid = Math.floor((left + right) / 2);
-        
-        // Если нашли целевой элемент
-        if (arr[mid] === target) {
-            return mid;
-        }
-        
-        // Если целевой элемент меньше среднего, ищем в левой половине
-        if (arr[mid] > target) {
-            right = mid - 1;
-        } 
-        // Если целевой элемент больше среднего, ищем в правой половине
-        else {
-            left = mid + 1;
+function quickSortAscending(arr) {
+    if (arr.length <= 1) {
+        return arr;
+    }
+
+    const pivot = arr[0];
+    const left = [];
+    const right = [];
+
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] < pivot) {
+            left.push(arr[i]);
+        } else {
+            right.push(arr[i]);
         }
     }
-    
-    // Если элемент не найден
-    return -1;
+
+    return [...quickSortAscending(left), pivot, ...quickSortAscending(right)];
 }
 
-const arr = [1, 3, 5, 7, 9, 11];
-const target = 7;
-const index = binarySearch(arr, target);
+function findMedian(sortedArr) {
+    const length = sortedArr.length;
+    const mid = Math.floor(length / 2);
+    
+    if (length % 2 === 0) {
+        return (sortedArr[mid - 1] + sortedArr[mid]) / 2;
+    } else {
+        return sortedArr[mid];
+    }
+}
 
-console.log('Массив:', arr);
-console.log('Искомый элемент:', target);
-console.log('Индекс элемента:', index);
+const array = [3, 6, 8, 10, 1, 2, 1, 4, 5, 9, 7];
+console.log("Исходный массив:", array);
 
-// Проверка для несуществующего элемента
-const targetNotFound = 8;
-const indexNotFound = binarySearch(arr, targetNotFound);
-console.log('Искомый элемент (не существует):', targetNotFound);
-console.log('Результат поиска:', indexNotFound);
+const sortedArray = quickSortAscending(array);
+console.log("Отсортированный массив (по возрастанию):", sortedArray);
+
+const median = findMedian(sortedArray);
+console.log("Медиана:", median);

@@ -1,34 +1,32 @@
-function binarySearch(arr, target) {
+function binarySearchLastIndex(arr, target) {
     let left = 0;
     let right = arr.length - 1;
-    
+    let result = -1;
+
     while (left <= right) {
-        // Находим средний индекс
         const mid = Math.floor((left + right) / 2);
-        
-        // Если нашли целевой элемент
+
         if (arr[mid] === target) {
-            return mid;
-        }
-        
-        // Если целевой элемент меньше среднего, ищем в левой половине
-        if (arr[mid] > target) {
-            right = mid - 1;
-        } 
-        // Если целевой элемент больше среднего, ищем в правой половине
-        else {
+            result = mid;
             left = mid + 1;
+        } else if (arr[mid] < target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
         }
     }
-    
-    // Если элемент не найден
-    return -1;
+
+    return result;
 }
 
-const arr = [2, 4, 6, 8, 10, 12];
-const target = 5;
-const result = binarySearch(arr, target);
+const sortedArray = [1, 2, 4, 4, 4, 5, 6, 7, 8, 9];
+console.log("Отсортированный массив:", sortedArray);
 
-console.log('Массив:', arr);
-console.log('Искомый элемент:', target);
-console.log('Результат поиска:', result);
+const target = 4;
+const lastIndex = binarySearchLastIndex(sortedArray, target);
+
+if (lastIndex !== -1) {
+    console.log(`Последний индекс элемента ${target}:`, lastIndex);
+} else {
+    console.log(`Элемент ${target} не найден в массиве`);
+}

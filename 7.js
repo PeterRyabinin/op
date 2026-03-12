@@ -1,53 +1,32 @@
-function mergeSortDescending(arr) {
-    // Базовый случай: массив из 0 или 1 элемента уже отсортирован
+function quickSortAscending(arr) {
     if (arr.length <= 1) {
         return arr;
     }
-    
-    // Находим середину массива
-    const mid = Math.floor(arr.length / 2);
-    
-    // Рекурсивно сортируем левую и правую половины
-    const left = mergeSortDescending(arr.slice(0, mid));
-    const right = mergeSortDescending(arr.slice(mid));
-    
-    // Объединяем отсортированные половины по убыванию
-    return mergeDescending(left, right);
-}
 
-function mergeDescending(left, right) {
-    const result = [];
-    let leftIndex = 0;
-    let rightIndex = 0;
-    
-    // Сравниваем элементы и добавляем больший в результат (для сортировки по убыванию)
-    while (leftIndex < left.length && rightIndex < right.length) {
-        if (left[leftIndex] > right[rightIndex]) { // Изменено условие на ">"
-            result.push(left[leftIndex]);
-            leftIndex++;
+    const pivot = arr[0];
+    const left = [];
+    const right = [];
+
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] < pivot) {
+            left.push(arr[i]);
         } else {
-            result.push(right[rightIndex]);
-            rightIndex++;
+            right.push(arr[i]);
         }
     }
-    
-    // Добавляем оставшиеся элементы из левой половины
-    while (leftIndex < left.length) {
-        result.push(left[leftIndex]);
-        leftIndex++;
-    }
-    
-    // Добавляем оставшиеся элементы из правой половины
-    while (rightIndex < right.length) {
-        result.push(right[rightIndex]);
-        rightIndex++;
-    }
-    
-    return result;
+
+    return [...quickSortAscending(left), pivot, ...quickSortAscending(right)];
 }
 
-const arr = [20, 10, 30, 5, 15, 25];
-const sortedArr = mergeSortDescending(arr);
+function findThreeSmallest(arr) {
+    if (arr.length === 0) return [];
+    
+    const sortedAscending = quickSortAscending(arr);
+    return sortedAscending.slice(0, 3);
+}
 
-console.log('Исходный массив:', arr);
-console.log('Отсортированный по убыванию (Merge Sort):', sortedArr);
+const array = [3, 6, 8, 10, 1, 2, 1, 4, 5, 9, 7, -5, 0, 12];
+console.log("Исходный массив:", array);
+
+const threeSmallest = findThreeSmallest(array);
+console.log("Три наименьших элемента:", threeSmallest);

@@ -1,35 +1,35 @@
-function binarySearchInsertPosition(arr, target) {
-    let left = 0;
-    let right = arr.length - 1;
-    let insertPosition = arr.length; // По умолчанию вставляем в конец
-    
-    while (left <= right) {
-        const mid = Math.floor((left + right) / 2);
-        
-        if (arr[mid] === target) {
-            // Если элемент уже существует, возвращаем его индекс
-            return mid;
-        }
-        else if (arr[mid] > target) {
-            // Текущий элемент больше target, значит target должен быть слева
-            insertPosition = mid;
-            right = mid - 1;
-        }
-        else {
-            // Текущий элемент меньше target, ищем справа
-            left = mid + 1;
-        }
+function mergeSortDescending(arr) {
+    if (arr.length <= 1) {
+        return arr;
     }
-    
-    return insertPosition;
+
+    const mid = Math.floor(arr.length / 2);
+    const left = arr.slice(0, mid);
+    const right = arr.slice(mid);
+
+    return merge(mergeSortDescending(left), mergeSortDescending(right));
 }
 
-const arr = [1, 3, 5, 7, 9, 11, 13];
-const target = 6;
-const position = binarySearchInsertPosition(arr, target);
+function merge(left, right) {
+    const result = [];
+    let i = 0;
+    let j = 0;
 
-console.log('Массив:', arr);
-console.log('Искомый элемент:', target);
-console.log('Позиция для вставки:', position);
-console.log('Массив с вставленным элементом:', 
-    [...arr.slice(0, position), target, ...arr.slice(position)]);
+    while (i < left.length && j < right.length) {
+        if (left[i] > right[j]) {
+            result.push(left[i]);
+            i++;
+        } else {
+            result.push(right[j]);
+            j++;
+        }
+    }
+
+    return result.concat(left.slice(i)).concat(right.slice(j));
+}
+
+const array = [3, 6, 8, 10, 1, 2, 1, 4, 5, 9, 7];
+console.log("Исходный массив:", array);
+
+const sortedArray = mergeSortDescending(array);
+console.log("Отсортированный массив по убыванию (Merge Sort):", sortedArray);
